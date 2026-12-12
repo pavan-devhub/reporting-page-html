@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporting | FEED</title>
+  <link rel="icon" type="image/png" href="images/feed-logo.png" />
+  <link rel="apple-touch-icon" href="images/feed-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reporting.css" />
+  <script src="js/reporting.js" defer></script>
+</head>
+<body>
+  <!-- FEED Help > Reporting. Nothing here talks to a backend: a submitted report and the
+       ticket tracker live only in this page (sample tickets and metrics are placeholders). -->
+  <div class="rp-page">
+    <!-- ==================== HERO ==================== -->
+    <section class="rp-hero" aria-labelledby="rp-hero-title">
+      <div class="rp-wrap rp-wrap--wide">
+        <div class="rp-hero-grid">
+          <div class="rp-hero-copy">
+            <div class="rp-hero-badge">
+              <span class="rp-hero-badge-dot" aria-hidden="true"></span>
+              <span>Trust &amp; Safety &middot; Live 24/7</span>
+            </div>
+
+            <h1 id="rp-hero-title" class="rp-hero-title">Tell us what <em>went</em><br />wrong. <span class="rp-hero-title-accent">We'll act fast.</span></h1>
+
+            <p class="rp-hero-text">Report a problem, a violation or a concern. Trained specialists review every submission, and you can follow it until it's resolved.</p>
+
+            <div class="rp-hero-actions">
+              <a href="#rp-report-issue" class="rp-hero-btn rp-hero-btn--primary" data-action="report-issue">
+                <span>Report an issue</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+              <button type="button" class="rp-hero-btn rp-hero-btn--outline" data-action="open-tracker">Track a ticket</button>
+            </div>
+          </div>
+
+          <div class="rp-hero-visual">
+            <div class="rp-hero-glow" aria-hidden="true"></div>
+
+            <div class="rp-hero-photo">
+              <img src="images/hero-desk.webp" alt="A support specialist working at a desk" class="rp-hero-img" />
+              <span class="rp-hero-shield" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <defs>
+                    <linearGradient id="rp-shield-halves" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0.5" stop-color="#fff" stop-opacity="0.95"></stop>
+                      <stop offset="0.5" stop-color="#fff" stop-opacity="0.5"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#rp-shield-halves)" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="rp-hero-track" id="rp-track-card">
+              <p class="rp-hero-track-label">Track your report</p>
+              <h2 id="rp-track-title" class="rp-hero-track-title">Check a ticket</h2>
+
+              <form class="rp-hero-track-form" id="rp-track-form">
+                <input type="text" class="rp-hero-track-input" id="rp-track-input" placeholder="FD-2026-0000" aria-label="Ticket ID" required />
+                <button type="submit" class="rp-hero-track-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                  <span>Track</span>
+                </button>
+              </form>
+
+              <div class="rp-hero-track-samples">
+                <span>Try:</span>
+                <button type="button" class="rp-hero-track-sample" data-ticket="FD-2026-8841">FD-2026-8841</button>
+                <button type="button" class="rp-hero-track-sample" data-ticket="FD-2026-4910">FD-2026-4910</button>
+                <button type="button" class="rp-hero-track-sample" data-ticket="FD-2026-1024">FD-2026-1024</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- the status of a looked-up ticket opens here, under the hero's two columns -->
+      </div>
+    </section>
+
+    <!-- ==================== REPORT AN ISSUE ==================== -->
+    <section id="rp-report-issue" class="rp-report" aria-labelledby="rp-report-title">
+      <div class="rp-watermark" aria-hidden="true">FEED</div>
+
+      <div class="rp-wrap rp-report-inner">
+        <div class="rp-section-head rp-section-head--report">
+          <span class="rp-eyebrow">Step 1 &bull; Select Category</span>
+          <h2 id="rp-report-title" class="rp-report-title">Report an Issue</h2>
+          <p class="rp-report-text">Choose the issue type and submit a report. Our team will review and take appropriate action.</p>
+        </div>
+
+        <div class="rp-categories">
+          <button type="button" class="rp-category is-selected" aria-pressed="true" data-category="technical">
+            <div class="rp-category-top">
+              <div class="rp-category-icon rp-tone--orange">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>
+              </div>
+              <span class="rp-category-selected"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Selected</span>
+            </div>
+            <h3 class="rp-category-title">Report a Technical Issue</h3>
+            <p class="rp-category-text">App, login, payment or service errors</p>
+            <div class="rp-category-action">
+              <span>Select &amp; fill details</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </div>
+          </button>
+          <button type="button" class="rp-category" aria-pressed="false" data-category="fraud">
+            <div class="rp-category-top">
+              <div class="rp-category-icon rp-tone--rose">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-alert" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+              </div>
+            </div>
+            <h3 class="rp-category-title">Report Fraud / Misuse</h3>
+            <p class="rp-category-text">Fake listings, incorrect information or suspicious activity</p>
+            <div class="rp-category-action">
+              <span>Select &amp; fill details</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </div>
+          </button>
+          <button type="button" class="rp-category" aria-pressed="false" data-category="service">
+            <div class="rp-category-top">
+              <div class="rp-category-icon rp-tone--indigo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphones" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
+              </div>
+            </div>
+            <h3 class="rp-category-title">Report Service Issue</h3>
+            <p class="rp-category-text">Delays, quality or service provider concerns</p>
+            <div class="rp-category-action">
+              <span>Select &amp; fill details</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </div>
+          </button>
+          <button type="button" class="rp-category" aria-pressed="false" data-category="feedback">
+            <div class="rp-category-top">
+              <div class="rp-category-icon rp-tone--emerald">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-plus" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 8v6"></path><path d="M9 11h6"></path></svg>
+              </div>
+            </div>
+            <h3 class="rp-category-title">General Feedback</h3>
+            <p class="rp-category-text">Suggestions, improvements or other concerns</p>
+            <div class="rp-category-action">
+              <span>Select &amp; fill details</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </div>
+          </button>
+        </div>
+
+        <!-- Step 2: the report form -->
+        <div class="rp-form-card" id="rp-form-card">
+          <div class="rp-form-head">
+            <div>
+              <span class="rp-form-step">Step 2 &bull; Report Details</span>
+              <h3 class="rp-form-title">Submit Your Report</h3>
+            </div>
+            <div class="rp-form-badge rp-badge--orange" id="rp-form-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>
+              <span>Report a Technical Issue</span>
+            </div>
+          </div>
+
+          <!-- the "Report Submitted Successfully!" box opens here -->
+
+          <form class="rp-form" id="rp-report-form">
+            <div>
+              <span class="rp-label rp-label--chips">What specifically happened? <span class="rp-label-note">(Select one or more)</span></span>
+              <div class="rp-chips" id="rp-chips">
+                <button type="button" class="rp-chip is-on" aria-pressed="true">Login Error</button>
+                <button type="button" class="rp-chip" aria-pressed="false">Payment Failed</button>
+                <button type="button" class="rp-chip" aria-pressed="false">App Crash</button>
+                <button type="button" class="rp-chip" aria-pressed="false">Page Not Loading</button>
+              </div>
+            </div>
+
+            <div class="rp-fields">
+              <div>
+                <label for="rp-reporter-name" class="rp-label">Full Name <span class="rp-label-required">*</span></label>
+                <input id="rp-reporter-name" type="text" required placeholder="e.g., Aarav Sharma" class="rp-input" />
+              </div>
+              <div>
+                <label for="rp-reporter-contact" class="rp-label">Email or Phone <span class="rp-label-required">*</span></label>
+                <input id="rp-reporter-contact" type="text" required placeholder="name@example.com / +91..." class="rp-input" />
+              </div>
+              <div>
+                <label for="rp-reporter-ref" class="rp-label">Reference / Order ID <span class="rp-label-note">(Optional)</span></label>
+                <input id="rp-reporter-ref" type="text" placeholder="e.g., ORD-99210" class="rp-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rp-reporter-desc" class="rp-label">Detailed Description <span class="rp-label-required">*</span></label>
+              <textarea id="rp-reporter-desc" rows="4" required placeholder="Please describe the issue, steps to reproduce, or any relevant details so our team can resolve it quickly..." class="rp-input rp-textarea"></textarea>
+            </div>
+
+            <div>
+              <span class="rp-label">Attachments <span class="rp-label-note">(Screenshots, receipts, or PDFs — Optional)</span></span>
+              <label for="rp-file-upload" class="rp-dropzone">
+                <div class="rp-dropzone-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-upload" aria-hidden="true"><path d="M12 13v8"></path><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="m8 17 4-4 4 4"></path></svg>
+                </div>
+                <div class="rp-dropzone-copy">
+                  <p class="rp-dropzone-title" id="rp-dropzone-title">Click to upload or drag &amp; drop a file</p>
+                  <p class="rp-dropzone-hint">PNG, JPG, PDF up to 10MB</p>
+                </div>
+                <input id="rp-file-upload" type="file" class="rp-file-input" accept=".png,.jpg,.jpeg,.pdf" />
+              </label>
+            </div>
+
+            <div class="rp-submit-row">
+              <p class="rp-submit-note">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Your report is encrypted and handled confidentially by FEED Trust &amp; Safety.</span>
+              </p>
+              <button type="submit" class="rp-btn rp-btn--orange rp-btn--submit">
+                <span>Submit Report</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW WE HANDLE YOUR REPORT ==================== -->
+    <section class="rp-how" aria-labelledby="rp-how-title">
+      <div class="rp-how-glow" aria-hidden="true"></div>
+
+      <div class="rp-wrap rp-how-inner">
+        <div class="rp-section-head rp-section-head--how">
+          <span class="rp-eyebrow rp-eyebrow--dark">Our Process</span>
+          <h2 id="rp-how-title" class="rp-how-title">How We Handle Your <span>Report</span></h2>
+          <p class="rp-how-text">Every report follows a transparent, audited workflow designed for speed and accountability.</p>
+        </div>
+
+        <div class="rp-process">
+          <div class="rp-process-item">
+            <div class="rp-process-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ticket" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+            </div>
+            <h3 class="rp-process-title">Instant Ticket ID</h3>
+            <p class="rp-process-text">Receive a unique reference ID immediately upon submission so you can track progress at any time.</p>
+          </div>
+          <div class="rp-process-item">
+            <div class="rp-process-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+            </div>
+            <h3 class="rp-process-title">Priority Triage</h3>
+            <p class="rp-process-text">Fraud, payment failures, and safety alerts are automatically routed to our rapid-response specialists.</p>
+          </div>
+          <div class="rp-process-item">
+            <div class="rp-process-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <h3 class="rp-process-title">100% Confidential</h3>
+            <p class="rp-process-text">Your identity and supporting evidence are protected under strict privacy protocols and never shared without consent.</p>
+          </div>
+          <div class="rp-process-item">
+            <div class="rp-process-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <h3 class="rp-process-title">Verified Resolution</h3>
+            <p class="rp-process-text">We confirm corrective action and follow up with a clear resolution summary before closing your ticket.</p>
+          </div>
+        </div>
+
+        <div class="rp-accordion" id="rp-accordion">
+          <div class="rp-accordion-item is-open">
+            <button type="button" class="rp-accordion-trigger" aria-expanded="true">
+              <span class="rp-accordion-title">Fraud &amp; Safety Protection</span>
+              <span class="rp-accordion-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
+            </button>
+            <div class="rp-accordion-content">
+              <div class="rp-accordion-inner">Suspicious listings, impersonation, or unauthorized transactions are escalated to our Trust &amp; Safety unit within 30 minutes. We freeze compromised accounts and coordinate directly with affected users.</div>
+            </div>
+          </div>
+          <div class="rp-accordion-item">
+            <button type="button" class="rp-accordion-trigger" aria-expanded="false">
+              <span class="rp-accordion-title">Technical &amp; Payment Escalation</span>
+              <span class="rp-accordion-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
+            </button>
+            <div class="rp-accordion-content">
+              <div class="rp-accordion-inner">App crashes, login blocks, and payment gateway errors are logged directly with our engineering support desk. Duplicate charges or failed settlements are automatically flagged for priority refund review.</div>
+            </div>
+          </div>
+          <div class="rp-accordion-item">
+            <button type="button" class="rp-accordion-trigger" aria-expanded="false">
+              <span class="rp-accordion-title">Service Quality Standards</span>
+              <span class="rp-accordion-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
+            </button>
+            <div class="rp-accordion-content">
+              <div class="rp-accordion-inner">We hold all service providers on FEED to strict SLA benchmarks. Reports regarding delays, quality drops, or unprofessional conduct trigger an immediate quality audit and service recovery.</div>
+            </div>
+          </div>
+          <div class="rp-accordion-item">
+            <button type="button" class="rp-accordion-trigger" aria-expanded="false">
+              <span class="rp-accordion-title">Privacy &amp; Data Security</span>
+              <span class="rp-accordion-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
+            </button>
+            <div class="rp-accordion-content">
+              <div class="rp-accordion-inner">All uploaded documents and report descriptions are stored with end-to-end encryption and automatically purged from active review queues once regulatory retention periods conclude.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRUST & ASSURANCE + METRICS ==================== -->
+    <section class="rp-trust" aria-labelledby="rp-trust-title">
+      <div class="rp-wrap">
+        <div class="rp-trust-split">
+          <div class="rp-trust-media">
+            <div class="rp-trust-frame">
+              <img src="images/trust-team.webp" alt="FEED team members working together at their laptops" class="rp-trust-img" />
+            </div>
+            <div class="rp-trust-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span class="rp-trust-badge-title">Fast Action</span>
+              <span class="rp-trust-badge-text">24/7 Support</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="rp-eyebrow">Trust &amp; Assurance</span>
+            <h2 id="rp-trust-title" class="rp-trust-title">Committed to a Safe, Transparent FEED Ecosystem</h2>
+            <p class="rp-trust-text">Your reports directly help us keep FEED reliable, fair, and secure for everyone. Every concern is reviewed by trained human specialists—never ignored.</p>
+
+            <div class="rp-assurances">
+              <div class="rp-assurance">
+                <div class="rp-assurance-icon rp-tone--orange">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <div>
+                  <h4 class="rp-assurance-title">Rapid Human Review</h4>
+                  <p class="rp-assurance-text">Dedicated specialists monitor incoming reports around the clock for immediate triage.</p>
+                </div>
+              </div>
+              <div class="rp-assurance">
+                <div class="rp-assurance-icon rp-tone--emerald">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+                <div>
+                  <h4 class="rp-assurance-title">Real-Time Status Visibility</h4>
+                  <p class="rp-assurance-text">Track every milestone from submission to resolution using your unique Ticket ID.</p>
+                </div>
+              </div>
+              <div class="rp-assurance">
+                <div class="rp-assurance-icon rp-tone--indigo">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+                </div>
+                <div>
+                  <h4 class="rp-assurance-title">Continuous Platform Improvement</h4>
+                  <p class="rp-assurance-text">Feedback and bug reports directly shape our weekly product updates and safety policies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rp-metrics">
+          <div class="rp-metric">
+            <div class="rp-metric-value">98.4%</div>
+            <div class="rp-metric-label">Resolution Rate</div>
+          </div>
+          <div class="rp-metric">
+            <div class="rp-metric-value is-accent">&lt; 2 hrs</div>
+            <div class="rp-metric-label">Avg. Response Time</div>
+          </div>
+          <div class="rp-metric">
+            <div class="rp-metric-value">24/7</div>
+            <div class="rp-metric-label">Monitoring Team</div>
+          </div>
+          <div class="rp-metric">
+            <div class="rp-metric-value">15K+</div>
+            <div class="rp-metric-label">Reports Resolved</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
